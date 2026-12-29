@@ -1,6 +1,6 @@
 CACHE MANIFEST
 # PS4 14.04 - Slopkit Blackpool / AF_UNIX (WebKitty chain)
-# v3 - lean cache (shared GoldHEN payload)
+# v2 - img.jpg background
 
 CACHE:
 GoldHEN.svg
@@ -8,7 +8,8 @@ style.css
 ../img.jpg
 index.html
 1404.html
-goldhen_2.4b19.3.bin
+includes/payloads/HEN/goldhen_v2.4b19.bin
+src/kpatches/1404.bin
 src/slopkit-blackpool/main.js
 src/slopkit-blackpool/js/core.js
 src/slopkit-blackpool/js/int64.js
