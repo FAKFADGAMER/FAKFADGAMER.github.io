@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html manifest="1405.manifest">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PS4 14.05 Jailbreak - GoldHEN - GamerHack</title>
+<link rel="stylesheet" href="style.css">
+<style>
+    html, body {
+        overflow: auto;
+        height: auto;
+        min-height: 100%;
+    }
+    body {
+        padding: 14px 12px 34px;
+        -webkit-box-sizing: border-box;
+        box-sizing: border-box;
+    }
+    #app {
+        width: 100%;
+        max-width: 980px;
+        margin: 0 auto;
+        text-align: center;
+    }
+    .card {
+        background: rgba(12, 12, 16, 0.84);
+        border: 1px solid #76202f;
+        border-radius: 14px;
+        padding: 14px 16px;
+        margin: 12px 0;
+        box-shadow: 0 0 22px rgba(155, 20, 45, 0.20);
+    }
+    h1 {
+        margin: 6px 0 4px;
+        font-size: 28px;
+        line-height: 1.2;
+    }
+    .sub {
+        color: #d7c6ca;
+        font-size: 15px;
+        line-height: 1.4;
+    }
+    .logo {
+        width: 64px;
+        height: 64px;
+        display: block;
+        margin: 0 auto 4px;
+    }
+    .shop-banner {
+        background: rgba(0, 0, 0, 0.72);
+        border: 2px solid #ffd700;
+        border-radius: 12px;
+        padding: 10px 12px;
+        margin: 10px auto;
+        max-width: 620px;
+        box-shadow: 0 0 16px rgba(255, 215, 0, 0.30);
+    }
+    .shop-name {
+        font-size: 30px;
+        font-weight: bold;
+        color: #ff0000;
+        -webkit-text-stroke: 2px #ffffff;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+        margin-bottom: 6px;
+    }
+    .shop-info {
+        font-size: 21px;
+        font-weight: bold;
+        color: #ffd700;
+        line-height: 1.45;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+    }
+    .shop-info span {
+        color: #ffffff;
+    }
+    .warning {
+        color: #ffc857;
+        font-size: 14px;
+        line-height: 1.45;
+        margin: 6px 0 0;
+    }
+    .controls {
+        margin-top: 10px;
+    }
+    #b {
+        display: inline-block;
+        min-width: 300px;
+        max-width: 100%;
+        border: 0;
+        border-radius: 10px;
+        padding: 13px 24px;
+        background: linear-gradient(#b52b43, #76202f);
+        color: #ffffff;
+        font: inherit;
+        font-size: 21px;
+        font-weight: bold;
+        cursor: pointer;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    }
+    #b:disabled {
+        opacity: 0.65;
+        cursor: default;
+    }
+    #state {
+        margin: 9px 0 0;
+        min-height: 24px;
+        font-size: 18px;
+        font-weight: bold;
+        color: #e6e6e6;
+    }
+    #state.ok { color: #7dffb3; }
+    #state.bad { color: #ff8a8a; }
+    #state.warn { color: #ffc857; }
+    #cacheState {
+        margin: 7px 0 0;
+        font-size: 14px;
+        color: #b8c7ef;
+    }
+    #cacheState.ok { color: #7dffb3; }
+    #cacheState.bad { color: #ff8a8a; }
+    #cacheState.warn { color: #ffc857; }
+    .status-row {
+        display: -webkit-box;
+        display: -webkit-flex;
+        display: flex;
+        -webkit-box-align: center;
+        -webkit-align-items: center;
+        align-items: center;
+        -webkit-box-pack: center;
+        -webkit-justify-content: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 22px;
+        margin-top: 6px;
+        font-size: 14px;
+        font-weight: bold;
+        color: #cfd6e6;
+    }
+    #hdr-st {
+        margin: 0;
+        color: #ffd700;
+    }
+    #hdr-st.ok { color: #7dffb3; }
+    #hdr-st.bad { color: #ff8a8a; }
+    #hdr-st.run { color: #ffc857; }
+    #bar {
+        width: 220px;
+        height: 7px;
+        margin: 0;
+        overflow: hidden;
+        border-radius: 6px;
+        background: #24141a;
+        border: 1px solid #3b1d24;
+    }
+    #bar i {
+        display: block;
+        width: 0%;
+        height: 100%;
+        background: #b52b43;
+    }
+    #bar.ok i { background: #47c97a; }
+    #bar.bad i { background: #e05252; }
+    .log-card {
+        padding-bottom: 12px;
+    }
+    .log-title {
+        display: -webkit-box;
+        display: -webkit-flex;
+        display: flex;
+        -webkit-box-align: center;
+        -webkit-align-items: center;
+        align-items: center;
+        -webkit-box-pack: justify;
+        -webkit-justify-content: space-between;
+        justify-content: space-between;
+        gap: 8px;
+        text-align: left;
+        font-size: 16px;
+        font-weight: bold;
+        color: #ffd7dd;
+        margin-bottom: 8px;
+    }
+    .log-title .tag {
+        color: #ffd700;
+        font-size: 13px;
+        white-space: nowrap;
+    }
+    #DebugConsole {
+        height: 46vh;
+        min-height: 220px;
+        max-height: 520px;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        background: #050507;
+        border: 1px solid #3b1d24;
+        border-radius: 10px;
+        padding: 10px 12px;
+        text-align: left;
+        direction: ltr;
+    }
+    #console {
+        margin: 0;
+        white-space: pre-wrap;
+        word-break: break-word;
+        font-family: Consolas, "Courier New", monospace;
+        font-size: 13px;
+        line-height: 1.42;
+        color: #d8d8d8;
+        text-align: left;
+    }
+    #console .ok { color: #7dffb3; }
+    #console .bad { color: #ff8a8a; }
+    #console .warn { color: #ffc857; }
+    #console .dim { color: #8a97b8; }
+    #console .run { color: #ffd7dd; }
+    #msg {
+        display: none !important;
+    }
+    #payload-select, #btn-hen {
+        display: none;
+    }
+    .credits {
+        margin: 14px 0 0;
+        color: #cfcfcf;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+    .credits a { color: #f31414; }
+</style>
+</head>
+<body>
+<div id="app">
+    <div class="card">
+        <img class="logo" src="GoldHEN.svg" alt="GoldHEN">
+        <h1>PS4 14.05 Jailbreak - GoldHEN v2.4b19.3</h1>
+        <div class="sub">Chain: EXLPO / FontFace (mansoor0x 14.05 exploit, WebKitty host implementation)</div>
+        <div class="shop-banner">
+            <div class="shop-name">صالة فاخر للالعاب</div>
+            <div class="shop-info">
+                <span>واتساب: </span>07808431143<br>
+                <span>رقم ثاني: </span>07724860807
+            </div>
+        </div>
+        <div class="controls">
+            <button id="b" type="button">Start 14.05 Jailbreak</button>
+            <div id="state">Preparing...</div>
+            <div id="cacheState"></div>
+            <div class="status-row">
+                <span id="hdr-st">READY</span>
+                <div id="bar"><i id="fill"></i></div>
+            </div>
+        </div>
+        <p class="warning">
+            Experimental 14.05 browser chain. The chain automatically retries if the first attempt does not win.
+            Do not close or reload the page while the log is running.
+        </p>
+    </div>
+
+    <div class="card log-card">
+        <div class="log-title">
+            <span>Hacking Log - 14.05 (EXLPO / FontFace)</span>
+            <span class="tag">FW 14.05</span>
+        </div>
+        <div id="DebugConsole" dir="ltr"><pre id="console"></pre></div>
+    </div>
+
+    <div id="msg"></div>
+    <select id="payload-select" disabled hidden><option value="goldhen" selected>GoldHEN</option></select>
+    <button id="btn-hen" type="button" disabled hidden>GoldHEN</button>
+    <div class="credits">
+        Credits: mansoor0x / SaudiDos (14.05 exploit work), THE GAMING MASTER, X-F1REBALL-X, WebKitty, SiSTR0 / GoldHEN team.
+    </div>
+</div>
+
+<script>
+(function () {
+    var ac = window.applicationCache;
+    var startBtn = document.getElementById('b');
+    var stateEl = document.getElementById('state');
+    var cacheEl = document.getElementById('cacheState');
+    var consoleEl = document.getElementById('console');
+    var debugConsoleEl = document.getElementById('DebugConsole');
+    var msgEl = document.getElementById('msg');
+    var fillEl = document.getElementById('fill');
+    var barEl = document.getElementById('bar');
+
+    var DONE_KEY = 'fb_1405_done';
+    var RESUME_KEY = 'fb_1405_resume';
+    var PAYLOAD_PATH = 'goldhen_2.4b19.3.bin';
+    var cacheReady = false;
+    var started = false;
+    var finished = false;
+    var shouldResume = false;
+
+    function setState(text, cls) {
+        if (!stateEl) return;
+        stateEl.textContent = text;
+        stateEl.className = 'state' + (cls ? ' ' + cls : '');
+    }
+    function setCache(text, cls) {
+        if (!cacheEl) return;
+        cacheEl.textContent = text;
+        cacheEl.className = 'cache-state' + (cls ? ' ' + cls : '');
+    }
+    function getFw() {
+        var m = /PlayStation\s*4[ \/]([\d.]+)/i.exec(navigator.userAgent || '');
+        return m ? m[1] : '';
+    }
+    function isDone() {
+        try { return sessionStorage.getItem(DONE_KEY) === '1'; } catch (e) { return false; }
+    }
+    function alreadyDoneUI() {
+        finished = true;
+        setState('Already jailbroken this session. Fully restart the PS4 before another attempt.', 'ok');
+        startBtn.disabled = true;
+        startBtn.textContent = 'GoldHEN Loaded';
+    }
+    function clearResume() {
+        try { sessionStorage.removeItem(RESUME_KEY); } catch (e) {}
+        shouldResume = false;
+    }
+    function markReady() {
+        cacheReady = true;
+        setCache('Offline cache ready.', 'ok');
+        if (isDone()) { alreadyDoneUI(); return; }
+        if (shouldResume) {
+            startBtn.disabled = true;
+            startBtn.textContent = 'Resuming...';
+            setState('Resuming 14.05 attempt...', 'warn');
+            setTimeout(function () { start1405(true); }, 250);
+            return;
+        }
+        startBtn.disabled = false;
+        startBtn.textContent = 'Start 14.05 Jailbreak';
+        setState('Ready - press Start', '');
+        if (!consoleEl.textContent) {
+            consoleEl.textContent = 'Ready. Press Start to run the 14.05 chain...\n';
+        }
+    }
+
+    function initCache() {
+        if (!ac) {
+            cacheReady = true;
+            setCache('AppCache not available - loading chain files directly.', '');
+            if (isDone()) { alreadyDoneUI(); return; }
+            if (shouldResume) {
+                startBtn.disabled = true;
+                startBtn.textContent = 'Resuming...';
+                setState('Resuming 14.05 attempt...', 'warn');
+                setTimeout(function () { start1405(true); }, 250);
+                return;
+            }
+            startBtn.disabled = false;
+            setState('Ready - press Start', '');
+            if (!consoleEl.textContent) consoleEl.textContent = 'Ready. Press Start to run the 14.05 chain...\n';
+            return;
+        }
+        if (ac.status === 4) {
+            try { ac.swapCache(); } catch (e) {}
+            window.location.reload();
+            return;
+        }
+        if (ac.status === 0 || ac.status === 2 || ac.status === 3) {
+            startBtn.disabled = true;
+            startBtn.textContent = 'Installing offline cache...';
+            setCache('Installing offline cache... 0%', 'warn');
+            if (!consoleEl.textContent) consoleEl.textContent = 'Preparing offline cache for 14.05...\n';
+            ac.addEventListener('downloading', function () {
+                setCache('Downloading offline cache...', 'warn');
+            }, false);
+            ac.addEventListener('progress', function (e) {
+                if (e && e.total) {
+                    setCache('Installing offline cache: ' + Math.round(e.loaded / e.total * 100) + '%', 'warn');
+                }
+            }, false);
+            ac.addEventListener('cached', function () {
+                setCache('Cache installed successfully. Close and re-open the browser.', 'ok');
+                startBtn.textContent = 'Re-open browser to start';
+                if (consoleEl) consoleEl.textContent = 'Offline cache installed. Close and re-open the browser.\n';
+            }, false);
+            ac.addEventListener('updateready', function () {
+                try { ac.swapCache(); } catch (e) {}
+                setCache('Cache updated. Close and re-open the browser.', 'ok');
+                startBtn.textContent = 'Re-open browser to start';
+            }, false);
+            ac.addEventListener('noupdate', function () {
+                markReady();
+            }, false);
+            ac.addEventListener('error', function () {
+                setCache('Error installing cache! Clear browser data and re-open.', 'bad');
+                startBtn.textContent = 'Cache error';
+            }, false);
+            return;
+        }
+        markReady();
+    }
+
+    window.jailbreakSuccess = function () {
+        finished = true;
+        clearResume();
+        try { sessionStorage.setItem(DONE_KEY, '1'); } catch (e) {}
+        setState('GoldHEN loaded successfully.', 'ok');
+        startBtn.disabled = true;
+        startBtn.textContent = 'GoldHEN Loaded';
+        if (fillEl) fillEl.style.width = '100%';
+        if (barEl) barEl.className = 'ok';
+    };
+
+    function loadScript(src) {
+        return new Promise(function (resolve, reject) {
+            var s = document.createElement('script');
+            s.src = src;
+            s.async = false;
+            s.onload = function () { resolve(); };
+            s.onerror = function () { reject(new Error('Failed to load ' + src)); };
+            document.body.appendChild(s);
+        });
+    }
+
+    async function start1405(isAuto) {
+        if (started || finished || !cacheReady) return;
+        if (getFw() !== '14.05') {
+            setState('This page is for PS4 firmware 14.05 only. Detected: ' + (getFw() || 'unknown'), 'bad');
+            return;
+        }
+        shouldResume = false;
+        try { sessionStorage.removeItem(RESUME_KEY); } catch (e) {}
+        started = true;
+        startBtn.disabled = true;
+        startBtn.textContent = isAuto ? 'Resuming...' : 'Running...';
+        setState(isAuto ? 'Resuming 14.05 chain...' : 'Loading 14.05 chain...', 'warn');
+        consoleEl.innerHTML = '';
+        if (fillEl) fillEl.style.width = '0%';
+        if (barEl) barEl.className = '';
+        try { sessionStorage.setItem('payload_path', PAYLOAD_PATH); } catch (e) {}
+        try {
+            await loadScript('src/exlpo/main.js');
+            var innerPlog = window.plog;
+            window.plog = function (tag, detail) {
+                var t = String(tag || '');
+                if (t === 'X1408S-RETRY') {
+                    try { sessionStorage.setItem(RESUME_KEY, '1'); } catch (e) {}
+                    // Keep the resume flag only if the page actually reloads.
+                    setTimeout(function () {
+                        var pending = false;
+                        try { pending = sessionStorage.getItem(RESUME_KEY) === '1'; } catch (e) {}
+                        if (pending) {
+                            clearResume();
+                            setState('14.05 retry limit reached - refresh the page to try again.', 'bad');
+                        }
+                    }, 2500);
+                    setState('Retrying 14.05 chain (' + (detail || 'attempt') + ')...', 'warn');
+                }
+                if (t === 'X1408S-DONE') {
+                    try { sessionStorage.removeItem(RESUME_KEY); } catch (e) {}
+                }
+                if (/^X1408S-(ERR|FAIL|ABORT|MISS|NOMATCH|NOWIN|WORKER-INIT-FAIL|WORKER-ONERROR|.*ERR)$/.test(t)) {
+                    setState('14.05 chain reported failure - refresh the page to try again.', 'bad');
+                    startBtn.textContent = 'Refresh page to retry';
+                }
+                try {
+                    if (typeof innerPlog === 'function') innerPlog(tag, detail);
+                } catch (e) {}
+            };
+            if (typeof window.run !== 'function') {
+                throw new Error('run() not defined by 14.05 chain');
+            }
+            window.run();
+        } catch (err) {
+            var msg = err && err.message ? err.message : String(err);
+            started = false;
+            clearResume();
+            startBtn.disabled = false;
+            startBtn.textContent = 'Retry loading 14.05 files';
+            setState('Could not load 14.05 chain files: ' + msg, 'bad');
+            if (consoleEl) {
+                consoleEl.innerHTML = '';
+                var row = document.createElement('div');
+                row.className = 'bad';
+                row.textContent = 'LOAD-ERROR ' + msg;
+                consoleEl.appendChild(row);
+            }
+        }
+    }
+
+    try {
+        if (sessionStorage.getItem(RESUME_KEY) === '1' && !isDone()) shouldResume = true;
+    } catch (e) {}
+
+    startBtn.addEventListener('click', function () { start1405(false); }, false);
+    initCache();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+CACHE MANIFEST
+# PS4 14.05 - EXLPO / FontFace (WebKitty chain)
+
+CACHE:
+GoldHEN.svg
+style.css
+../img.jpg
+index.html
+1405.html
+goldhen_2.4b19.3.bin
+src/exlpo/main.js
+src/exlpo/f.ttf
+src/exlpo/rpc_worker.js
+
+NETWORK:
+*

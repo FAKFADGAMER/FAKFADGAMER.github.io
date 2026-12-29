@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>PS4 [5.05] 7.00 - 14.02 FW GoldHEN Host by GamerHack</title>
+<title>PS4 [5.05] 7.00 - 14.05 FW GoldHEN Host by GamerHack</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -18,10 +18,14 @@ function onScriptError() {
 
 if (!isPS4) {
     document.addEventListener("DOMContentLoaded", () => {
-        msgs.innerHTML = "Only for PS4 with Firmware 5.05 and 7.00 to 14.02";
+        msgs.innerHTML = "Only for PS4 with Firmware 5.05 and 7.00 to 14.05";
     });
 } else {
-    if (window.applicationCache.status == '0') {
+    if (fwNum === 14.04) {
+        window.location.replace("1404.html");
+    } else if (fwNum === 14.05) {
+        window.location.replace("1405.html");
+    } else if (window.applicationCache.status == '0') {
         if (fwNum == 5.05 || fwNum == 5.07) {
             window.location.replace("cache505.html");
         } else if (fwNum >= 7.00 && fwNum <= 8.52) {
@@ -58,10 +62,15 @@ if (!isPS4) {
             };
             document.head.appendChild(script);
         }
+        else {
+            document.addEventListener("DOMContentLoaded", () => {
+                msgs.innerHTML = 'Unsupported Firmware: <span style="color: red;">' + fwVersion + '</span>';
+            });
+        }
     }
 }
 </script>
-<h1>PS4 [5.05] 7.00 - 14.02 FW GoldHEN Host by GamerHack</h1>
+<h1>PS4 [5.05] 7.00 - 14.05 FW GoldHEN Host by GamerHack</h1>
 <hr>
 <div style="background: rgba(0,0,0,0.7); border: 3px solid #ffd700; border-radius: 12px; padding: 18px; margin: 20px auto; max-width: 600px; text-align: center; box-shadow: 0 0 20px rgba(255,215,0,0.4);">
     <div style="font-size: 40px; font-weight: bold; margin-bottom: 14px; text-align: center; color: #ff0000; -webkit-text-stroke: 3px #ffffff; text-stroke: 3px #ffffff; text-shadow: 0 2px 4px rgba(0,0,0,0.8);">صالة فاخر للالعاب</div>

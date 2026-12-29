@@ -1,0 +1,24 @@
+CACHE MANIFEST
+# PS4 14.04 - Slopkit Blackpool / AF_UNIX (WebKitty chain)
+
+CACHE:
+GoldHEN.svg
+style.css
+../img.jpg
+index.html
+1404.html
+includes/payloads/HEN/goldhen_v2.4b19.bin
+src/kpatches/1404.bin
+src/slopkit-blackpool/main.js
+src/slopkit-blackpool/js/core.js
+src/slopkit-blackpool/js/int64.js
+src/slopkit-blackpool/js/mem.js
+src/slopkit-blackpool/js/ps4_offsets.js
+src/slopkit-blackpool/js/rpc_worker.js
+src/slopkit-blackpool/js/jb.js
+src/slopkit-blackpool/js/chain_afunix.js
+src/slopkit-blackpool/js/stages/01_fire_bh.js
+src/slopkit-blackpool/js/stages/02_hen_def.js
+
+NETWORK:
+*
